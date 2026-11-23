@@ -355,7 +355,21 @@ html.dg-loading body {
   display: block;
 }
 
-/* ================= SALIDA: el fondo se desvanece ================= */
+/* ================= SALIDA: el logo vuela al menú ================= */
+/* El fondo se desvanece dejando ver la web mientras el logo (animado desde
+   page-loader.js) viaja hasta el logo del menú; los controles se van antes */
+.page-loader.is-flying {
+  background-color: transparent;
+  pointer-events: none;
+  transition: background-color 0.75s ease;
+}
+
+.page-loader.is-flying .page-loader__controls {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* Sin movimiento (o sin logo en el menú): el fondo se desvanece sin más */
 .page-loader.is-leaving {
   opacity: 0;
   pointer-events: none;

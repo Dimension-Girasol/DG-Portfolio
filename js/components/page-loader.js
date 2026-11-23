@@ -6,7 +6,9 @@
 //     Nunca se dibujan más rápido que en tiempo real (2650 ms por contorno, con su
 //     data-delay) y, mientras falte algo, se quedan sin terminar.
 //   · RELLENAR: cuando todo está pintado, los contornos terminan y dan paso al logo
-//     relleno (en el tramo 3100–3800 ms de la línea de tiempo) y la pantalla se va.
+//     relleno (en el tramo 3100–3800 ms de la línea de tiempo).
+//   · SALIDA: el logo vuela hasta el logo del menú y se queda en su sitio mientras
+//     el fondo se desvanece.
 // Si la API no responde en MAX_TIME, se cierra igualmente.
 (function () {
   const loader = document.querySelector("[data-page-loader]");
@@ -19,6 +21,7 @@
   // El script ha arrancado: ya no hace falta la red de seguridad del CSS
   loader.style.animation = "none";
 
+  const logo = loader.querySelector("[data-loader-logo]");
   const outlineGroup = loader.querySelector("[data-loader-outline]");
   const filledGroup = loader.querySelector("[data-loader-filled]");
   const toggleBtn = loader.querySelector("[data-loader-toggle]");
@@ -35,6 +38,7 @@
   const FILL_START = 3100; // inicio del fundido contorno → relleno
   const FILL_DURATION = 700;
   const END = FILL_START + FILL_DURATION; // logo completo
+  const FLY_DURATION = 950; // vuelo del logo hasta el del menú al salir
   const FINISH_MAX = 700; // al estar todo listo, como mucho esto en terminar (= duración del relleno)
   const MAX_TIME = 12000;
   const IMAGE_TIMEOUT = 6000;
@@ -172,12 +176,54 @@
     document.removeEventListener("dg:languagechange", syncControls);
     motionQuery?.removeEventListener?.("change", onMotionChange);
 
-    loader.classList.add("is-leaving");
-    setTimeout(() => {
+    const finish = () => {
       root.classList.remove("dg-loading");
       loader.remove();
       document.dispatchEvent(new CustomEvent("dg:page-ready"));
-    }, 400);
+    };
+
+    // El logo "vuela" hasta el del menú (técnica FLIP) mientras el fondo se desvanece.
+    // Sin movimiento (preferencia del usuario) o sin logo en el menú: solo fundido
+    const navLogo = document.querySelector(".navbar__logo img");
+    if (motionQuery?.matches || !navLogo || !logo.animate) {
+      loader.classList.add("is-leaving");
+      setTimeout(finish, 400);
+      return;
+    }
+
+    flyToNavbar(navLogo).then(finish);
+  }
+
+  // Lleva el logo de la pantalla de carga exactamente a la caja del logo del menú
+  function flyToNavbar(navLogo) {
+    const from = logo.getBoundingClientRect();
+    const box = navLogo.getBoundingClientRect();
+    // Si la imagen del menú aún no tiene ancho, se calcula con la proporción del logo
+    const width = box.width > 1 ? box.width : box.height * (from.width / from.height);
+    const height = box.height;
+    const dx = box.left - from.left;
+    const dy = box.top - from.top;
+    const scaleX = width / from.width;
+    const scaleY = height / from.height;
+
+    // Durante el vuelo el logo del menú no se ve; al llegar, ocupa su sitio sin salto
+    navLogo.style.visibility = "hidden";
+    loader.classList.add("is-flying");
+    logo.style.transformOrigin = "0 0";
+
+    const flight = logo.animate(
+      [
+        { transform: "translate(0, 0) scale(1, 1)" },
+        { transform: `translate(${dx}px, ${dy}px) scale(${scaleX}, ${scaleY})` }
+      ],
+      { duration: FLY_DURATION, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" }
+    );
+
+    return flight.finished
+      .catch(() => {})
+      .then(() => {
+        navLogo.style.visibility = "";
+      });
   }
 
   /* ================= QUÉ HAY QUE ESPERAR ================= */
