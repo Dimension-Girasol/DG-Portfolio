@@ -4,16 +4,20 @@
 //   · DIBUJAR: los contornos avanzan según lo que ya ha llegado (componentes, fuentes,
 //     datos del hero y de proyectos y sus primeras fotos).
 //     Nunca se dibujan más rápido que en tiempo real (2650 ms por contorno, con su
-//     data-delay) y, mientras falte algo, se quedan sin terminar.
+//     data-delay) ni se detienen: si alcanzan a la carga, siguen cada vez más
+//     despacio, sin terminar mientras falte algo.
 //   · RELLENAR: cuando todo está pintado, los contornos terminan y dan paso al logo
 //     relleno (en el tramo 3100–3800 ms de la línea de tiempo).
 //   · SALIDA: el logo vuela hasta el logo del menú y se queda en su sitio mientras
 //     el fondo se desvanece.
 // Si la API no responde en MAX_TIME, se cierra igualmente.
+// Solo se muestra cuando hay que pedir datos a la API: si ya están guardados de esta
+// sesión, js/config/loader-init.js la oculta desde el primer pintado (dg-skip-loader).
 (function () {
   const loader = document.querySelector("[data-page-loader]");
   const root = document.documentElement;
-  if (!loader) {
+  if (!loader || root.classList.contains("dg-skip-loader")) {
+    loader?.remove();
     root.classList.remove("dg-loading");
     return;
   }
@@ -24,14 +28,7 @@
   const logo = loader.querySelector("[data-loader-logo]");
   const outlineGroup = loader.querySelector("[data-loader-outline]");
   const filledGroup = loader.querySelector("[data-loader-filled]");
-  const toggleBtn = loader.querySelector("[data-loader-toggle]");
-  const replayBtn = loader.querySelector("[data-loader-replay]");
   const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-
-  const t = (key, fallback) => {
-    const value = window.DGI18n?.t(key);
-    return value && value !== key ? value : fallback;
-  };
 
   /* ================= LÍNEA DE TIEMPO DEL LOGO ================= */
   const DRAW = 2650; // lo que tarda cada contorno en dibujarse
@@ -77,35 +74,43 @@
 
   /* ================= BUCLE (un solo requestAnimationFrame) ================= */
   let animated = !motionQuery?.matches && strokes.length > 0;
-  let paused = false;
   let position = 0; // punto de la línea de tiempo (ms)
+  let speed = 1; // velocidad actual del dibujo (1 = tiempo real); cambia suavemente
   let lastFrame = null;
   let rafId = null;
   let leaving = false;
 
   const frame = (now) => {
     rafId = null;
-    if (paused || document.hidden) {
+    if (document.hidden) {
       lastFrame = null;
       return;
     }
-    // El tiempo con la pestaña oculta o en pausa no se acumula
+    // El tiempo con la pestaña oculta no se acumula
     const dt = lastFrame === null ? 0 : Math.min(now - lastFrame, 64);
     lastFrame = now;
 
     if (!animated) {
       if (webReady) return leave();
     } else if (webReady) {
-      // Todo pintado: termina el dibujo y el relleno, como mucho en FINISH_MAX
-      const speed = Math.max(1, (END - position) / FINISH_MAX);
+      // Todo pintado: termina el dibujo y el relleno, como mucho en FINISH_MAX,
+      // acelerando poco a poco (sin tirón)
+      const desired = Math.max(1, (END - position) / FINISH_MAX);
+      speed += (desired - speed) * Math.min(1, dt / 150);
       position = Math.min(END, position + dt * speed);
       paintLogo(position);
       if (position >= END) return leave();
     } else {
-      // Cargando: avanza hasta donde llega la carga, nunca más rápido que en tiempo
-      // real, y sin terminar el último trazo hasta que esté todo
-      const target = DRAW_END * Math.min(progress, 0.97);
-      if (target > position) position = Math.min(target, position + dt);
+      // Cargando: el dibujo nunca se detiene.
+      //  · si va por detrás de la carga real, avanza a velocidad normal
+      //  · si la ha alcanzado, sigue cada vez más despacio según se acerca al final,
+      //    sin llegar a completar el último trazo hasta que esté todo
+      // La velocidad cambia de forma gradual para que no haya frenazos
+      const cap = DRAW_END * 0.97;
+      const target = cap * progress;
+      const desired = position < target ? 1 : 0.03 + 0.3 * Math.max(0, (cap - position) / cap);
+      speed += (desired - speed) * Math.min(1, dt / 300);
+      position = Math.min(cap, position + dt * speed);
       paintLogo(position);
     }
     rafId = requestAnimationFrame(frame);
@@ -114,33 +119,6 @@
   const start = () => {
     if (rafId === null && !leaving) rafId = requestAnimationFrame(frame);
   };
-
-  /* ================= CONTROLES ================= */
-  const syncControls = () => {
-    const reduced = Boolean(motionQuery?.matches);
-    toggleBtn.disabled = reduced || !animated;
-    replayBtn.disabled = reduced || !animated;
-    toggleBtn.setAttribute("aria-pressed", String(paused));
-    toggleBtn.setAttribute("aria-label", paused ? t("loader.play", "Reanudar animación") : t("loader.pause", "Pausar animación"));
-  };
-
-  // Pausa congela el dibujo (y retiene la pantalla); Play continúa desde ahí
-  toggleBtn.addEventListener("click", () => {
-    paused = !paused;
-    syncControls();
-    if (!paused) start();
-  });
-
-  // Repetir vuelve a dibujar desde cero (y reanuda si estaba en pausa)
-  replayBtn.addEventListener("click", () => {
-    if (!animated) return;
-    paused = false;
-    position = 0;
-    lastFrame = null;
-    paintLogo(0);
-    syncControls();
-    start();
-  });
 
   const onVisibility = () => {
     if (!document.hidden) start();
@@ -151,19 +129,14 @@
   const onMotionChange = (event) => {
     if (event.matches) {
       animated = false;
-      paused = false;
       showComplete();
     }
-    syncControls();
     start();
   };
   motionQuery?.addEventListener?.("change", onMotionChange);
 
-  document.addEventListener("dg:languagechange", syncControls);
-
   if (animated) paintLogo(0);
   else showComplete();
-  syncControls();
   start();
 
   /* ================= SALIDA ================= */
@@ -173,7 +146,6 @@
     if (rafId !== null) cancelAnimationFrame(rafId);
     rafId = null;
     document.removeEventListener("visibilitychange", onVisibility);
-    document.removeEventListener("dg:languagechange", syncControls);
     motionQuery?.removeEventListener?.("change", onMotionChange);
 
     const finish = () => {
