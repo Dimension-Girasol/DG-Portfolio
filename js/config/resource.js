@@ -84,9 +84,6 @@
 
       "loader.label": "Cargando Dimensión Girasol…",
       "loader.logo": "Logotipo de Dimensión Girasol",
-      "loader.pause": "Pausar animación",
-      "loader.play": "Reanudar animación",
-      "loader.replay": "Repetir animación",
       "faq.tag": "Ayuda",
       "faq.title": "Preguntas Frecuentes",
       "faq.subtitle": "Aquí encontrarás respuestas a las dudas más comunes sobre nuestros servicios y productos. Si no encuentras lo que buscas, no dudes en <a href=\"/contact.html\">contactarnos</a>.",
@@ -254,9 +251,6 @@
 
       "loader.label": "Loading Dimensión Girasol…",
       "loader.logo": "Dimensión Girasol logo",
-      "loader.pause": "Pause animation",
-      "loader.play": "Play animation",
-      "loader.replay": "Replay animation",
       "faq.tag": "Help",
       "faq.title": "Frequently Asked Questions",
       "faq.subtitle": "Here you will find answers to the most common questions about our services and products. If you can't find what you're looking for, don't hesitate to <a href=\"/contact.html\">contact us</a>.",
