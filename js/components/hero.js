@@ -88,9 +88,18 @@ function openProjectDetail(projectId) {
   window.DGPendingProjectModalId = projectId;
 }
 
+// Avisa a la pantalla de carga (page-loader.js) de que una sección ya está pintada
+function markSectionReady(name) {
+  (window.DGSectionsReady = window.DGSectionsReady || new Set()).add(name);
+  document.dispatchEvent(new CustomEvent("dg:section-ready", { detail: { section: name } }));
+}
+
 async function loadHeroCardsFromApi() {
   const gallery = document.querySelector('.hero__gallery');
-  if (!gallery || !window.DGProjectsService || !window.DGProjectMapper) return;
+  if (!gallery || !window.DGProjectsService || !window.DGProjectMapper) {
+    markSectionReady("hero");
+    return;
+  }
 
   gallery.setAttribute("aria-busy", "true");
 
@@ -108,6 +117,7 @@ async function loadHeroCardsFromApi() {
     console.error("No se pudieron cargar las cartas del hero", error);
   } finally {
     gallery.removeAttribute("aria-busy");
+    markSectionReady("hero");
   }
 }
 

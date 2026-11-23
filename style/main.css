@@ -214,6 +214,163 @@ a {
   letter-spacing: 2px;
   text-transform: uppercase;
 }
+/* Source: style/page-loader/page-loader.css */
+/* =====================================================================
+   PANTALLA DE CARGA (index.html + js/components/page-loader.js)
+   Fondo de la web (claro u oscuro según el modo elegido) con el logo que se
+   dibuja (contornos) al ritmo de la carga real y, cuando todo está pintado,
+   se rellena con sus colores; después el fondo se desvanece dejando ver la web.
+   ===================================================================== */
+
+/* Colores según el modo claro/oscuro elegido (html[data-theme]), igual que el
+   fondo de la web y las dos versiones del logo del menú */
+.page-loader {
+  --loader-bg: var(--backgroundCustom, #f7f2ed);
+  --loader-stroke: #393938;
+  --loader-ink: #000000;
+  --loader-control: #393938;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background-color: var(--loader-bg);
+  /* Red de seguridad: si el JS no llegara a arrancar, la pantalla se quita sola.
+     El script la desactiva en cuanto toma el control. */
+  animation: pageLoaderFailsafe 0.6s ease 20s forwards;
+}
+
+html[data-theme="dark"] .page-loader {
+  --loader-stroke: #f5edde;
+  --loader-ink: #ffffff;
+  --loader-control: #f6efe3;
+}
+
+/* Mientras carga no se puede hacer scroll en la web de detrás */
+html.dg-loading,
+html.dg-loading body {
+  overflow: hidden;
+}
+
+.page-loader__content {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0 24px;
+}
+
+/* Logo: clamp(280px, 58vw, 620px), como mucho 84vw; 84vw hasta 500px de ancho */
+.page-loader__logo {
+  display: block;
+  width: min(clamp(280px, 58vw, 620px), 84vw);
+  height: auto;
+  overflow: visible;
+}
+
+/* Trazos de dibujo: grosor proporcional al de la especificación (≈0,1 % del ancho) */
+.page-loader__outline path {
+  fill: none;
+  stroke: var(--loader-stroke);
+  stroke-width: 3.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.page-loader__filled {
+  opacity: 0;
+}
+
+/* DIMENSIÓN: negro en modo claro, blanco en oscuro */
+.page-loader__ink {
+  fill: var(--loader-ink);
+}
+
+/* Texto para lectores de pantalla */
+.page-loader__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ================= CONTROLES: Pausa/Play y Repetir ================= */
+.page-loader__controls {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+}
+
+.page-loader__control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--loader-control) 22%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--loader-control);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.page-loader__control:hover {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--loader-control) 50%, transparent);
+}
+
+.page-loader__control:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--loader-control);
+  outline-offset: 3px;
+}
+
+.page-loader__control:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.page-loader__icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.page-loader__icon--play,
+.page-loader__control[aria-pressed="true"] .page-loader__icon--pause {
+  display: none;
+}
+
+.page-loader__control[aria-pressed="true"] .page-loader__icon--play {
+  display: block;
+}
+
+/* ================= SALIDA: el fondo se desvanece ================= */
+.page-loader.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes pageLoaderFailsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .page-loader__logo {
+    width: 84vw;
+  }
+}
 /* Source: style/header.css */
 /* ================= HEADER INFO ================= */
 /* Actualmente no se utiliza. Banner informativo */
