@@ -1,0 +1,46 @@
+<!-- Comparador de escalas: silueta gris (figura o miniatura) junto a un objeto
+     de referencia (lata / moneda) sobre una regla. Se monta en cualquier página con
+     <div id="scale-viewer-root"></div>. Opciones en ese div:
+       data-kinds="figures,minis"  qué tipos se pueden elegir (uno solo oculta el selector de tipo)
+       data-kind="figures"         tipo inicial
+       data-index="1"              escala inicial (posición en la lista)
+       data-table="false"          oculta la tabla completa -->
+<div class="scale-viewer" data-sv>
+  <div class="scale-viewer__card">
+    <div class="scale-viewer__tabs" role="group" aria-label="Tipo de pieza" data-i18n-attr="aria-label:scales.viewer.type" data-sv-tabs>
+      <button type="button" class="scale-viewer__tab" data-sv-kind="figures" aria-pressed="true" data-i18n="scales.figures.caption">Figuras</button>
+      <button type="button" class="scale-viewer__tab" data-sv-kind="minis" aria-pressed="false" data-i18n="scales.minis.caption">Miniaturas</button>
+    </div>
+
+    <div class="scale-viewer__main">
+      <div class="scale-viewer__readout" aria-live="polite">
+        <span class="scale-viewer__value" data-sv-out="label"></span>
+        <span class="scale-viewer__size" data-sv-out="size"></span>
+        <p class="scale-viewer__use" data-sv-out="use"></p>
+      </div>
+
+      <div class="scale-viewer__stage" aria-hidden="true" data-sv-stage>
+        <div class="scale-viewer__ticks" data-sv-ticks></div>
+        <div class="scale-viewer__pieces">
+          <div class="scale-viewer__piece scale-viewer__piece--silhouette" data-sv-figure>
+            <span class="scale-viewer__silhouette" data-sv-silhouette></span>
+          </div>
+          <div class="scale-viewer__piece scale-viewer__piece--ref" data-sv-ref>
+            <span class="scale-viewer__ref-label" data-sv-ref-label></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scale-viewer__control">
+      <label class="scale-viewer__control-label" for="sv-range" data-i18n="scales.viewer.slider">Elige una escala</label>
+      <input class="scale-viewer__range" id="sv-range" type="range" min="0" max="5" step="1" value="1" data-sv-range>
+      <div class="scale-viewer__steps" data-sv-steps></div>
+    </div>
+  </div>
+
+  <details class="scale-viewer__details" data-sv-details>
+    <summary data-i18n="scales.details">Ver tabla completa</summary>
+    <div class="scale-viewer__tables" data-sv-tables></div>
+  </details>
+</div>

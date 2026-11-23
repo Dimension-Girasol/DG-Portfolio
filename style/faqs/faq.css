@@ -5,22 +5,46 @@
   padding: clamp(40px, 5vw, 64px) 0;
 }
 
+/* Dos columnas: mascota pensando a la izquierda (identifica la sección de
+   preguntas y respuestas) y preguntas a la derecha */
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.75fr) minmax(0, 2fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.faq-layout__aside {
+  position: sticky;
+  top: calc(var(--pr-nav-h, 64px) + 32px);
+}
+
+.faq-layout__icon {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+}
+
 .faq-header {
-  text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
 }
 
 .faq-header h1 {
   font-family: "ArquitectaMedium";
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  margin-top: 8px;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-top: 6px;
 }
 
 .faq-subtitle {
   font-family: "Arquitecta";
-  font-size: 1.3rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
   max-width: 60ch;
-  margin: 16px auto 0;
+  margin: 12px 0 0;
 }
 
 .faq-subtitle a {
@@ -34,10 +58,8 @@
 }
 
 .faq-list {
-  max-width: 800px;
-  margin: 0 auto;
   display: grid;
-  gap: 20px;
+  gap: 14px;
 }
 
 .faq-item {
@@ -45,7 +67,7 @@
   border: 1px solid var(--strokeBubble);
   border-radius: 10px;
   position: relative;
-  padding: 30px;
+  padding: 20px 24px;
   overflow: hidden;
   cursor: pointer;
   transition: 0.3s ease;
@@ -119,9 +141,10 @@
 
 .faq-question {
   font-family: "ArquitectaBold";
-  font-size: 1.2rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
   padding: 0;
-  margin: 0 35px 0 0;
+  margin: 0 40px 0 0;
   position: relative;
   z-index: 1;
 }
@@ -130,7 +153,7 @@
   max-height: 0;
   opacity: 0;
   font-family: "Arquitecta";
-  font-size: 1.1rem;
+  font-size: 1rem;
   line-height: 1.6;
   max-width: 90%;
   margin: 0;
@@ -144,7 +167,7 @@
 .faq-item.active .faq-answer {
   opacity: 1;
   max-height: 300px; /* Altura máxima para la animación */
-  padding-top: 30px;
+  padding-top: 14px;
 }
 
 .faq-toggle {
@@ -158,8 +181,8 @@
   font-size: 16px;
   padding: 0;
   position: absolute;
-  top: 30px;
-  right: 30px;
+  top: 17px;
+  right: 20px;
   height: 30px;
   width: 30px;
   pointer-events: none; /* Evita que el botón intercepte el clic */
@@ -204,5 +227,55 @@
   .faq-item:nth-of-type(3n + 2).active::before {
     width: 90px;
     height: 90px;
+  }
+}
+
+/* ================= GUÍA DE ESCALAS (componente scale-viewer) ================= */
+.faq-scales {
+  max-width: 1100px;
+  margin: clamp(64px, 9vw, 104px) auto 0;
+}
+
+.faq-scales__header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.faq-scales__header h2 {
+  margin-top: 8px;
+  font-family: "ArquitectaMedium";
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.faq-scales__header p {
+  max-width: 60ch;
+  margin: 12px auto 0;
+  font-family: "Arquitecta";
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Tablet y móvil: una columna, mascota pequeña y centrada arriba */
+@media (max-width: 860px) {
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .faq-layout__aside {
+    position: static;
+  }
+
+  .faq-layout__icon {
+    width: clamp(100px, 26vw, 140px);
+  }
+
+  .faq-header {
+    text-align: center;
+  }
+
+  .faq-subtitle {
+    margin: 12px auto 0;
   }
 }

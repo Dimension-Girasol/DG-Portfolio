@@ -84,6 +84,11 @@ componentLoads.push(loadComponent("merch-root", "components/merch/merch.html", (
   loadScript("js/components/merch.js");
 }));
 
+/**** ESCALAS (comparador reutilizable: <div id="scale-viewer-root"></div>) ****/
+componentLoads.push(loadComponent("scale-viewer-root", "components/scale-viewer/scale-viewer.html", () => {
+  loadScript("js/components/scale-viewer.js");
+}));
+
 /**** FAQs ****/
 // Si estamos en la página de FAQ, el contenido ya está en el HTML, solo cargamos el script.
 if (document.body.dataset.page === 'faq') {

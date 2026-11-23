@@ -3468,6 +3468,461 @@ html[data-theme="dark"] .how {
     grid-template-columns: 1fr;
   }
 }
+/* Source: style/scale-viewer/scale-viewer.css */
+/* =====================================================================
+   COMPARADOR DE ESCALAS (components/scale-viewer/scale-viewer.html)
+   Tarjeta: escala elegida a la izquierda; a la derecha, la silueta gris
+   (figura o miniatura) junto a una lata o una moneda sobre una regla.
+   Se personaliza con las variables --sv-* de .scale-viewer.
+   ===================================================================== */
+
+.scale-viewer {
+  --sv-accent: var(--orangeCustom);
+  --sv-line: var(--strokeBubble);
+  --sv-card: var(--white);
+  --sv-silhouette: #707070;
+  --sv-stage-h: 270px;
+  --sv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--greyCustom);
+}
+
+html[data-theme="dark"] .scale-viewer {
+  --sv-silhouette: #a7a9aa;
+}
+
+.scale-viewer__card {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--sv-line);
+  border-radius: 24px;
+  background-color: var(--sv-card);
+}
+
+/* ================= TIPO: Figuras / Miniaturas ================= */
+.scale-viewer__tabs {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: var(--greyOpacity6);
+}
+
+.scale-viewer__tabs[hidden],
+.scale-viewer__tab[hidden] {
+  display: none;
+}
+
+.scale-viewer__tab {
+  min-height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--greyCustom);
+  font-family: "ArquitectaMedium";
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scale-viewer__tab[aria-pressed="true"] {
+  background-color: var(--sv-card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.scale-viewer__tab:focus-visible {
+  outline: 2px solid var(--blueCustom);
+  outline-offset: 2px;
+}
+
+/* ================= LECTURA + ESCENARIO ================= */
+.scale-viewer__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: end;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.scale-viewer__readout {
+  display: grid;
+  gap: 4px;
+  align-self: center;
+}
+
+.scale-viewer__value {
+  color: var(--sv-accent);
+  font-family: "ArquitectaBold";
+  font-size: clamp(3rem, 7vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.scale-viewer__size {
+  font-family: "ArquitectaMedium";
+  font-size: 1.2rem;
+}
+
+.scale-viewer__use {
+  margin: 8px 0 0;
+  font-family: "Arquitecta";
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+/* Regla: líneas guía con su medida y las piezas apoyadas en la línea base */
+.scale-viewer__stage {
+  position: relative;
+  height: var(--sv-stage-h);
+  margin: 0 0 26px 48px;
+  border-bottom: 2px solid var(--sv-line);
+}
+
+.scale-viewer__ticks {
+  position: absolute;
+  inset: 0;
+}
+
+.scale-viewer__tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--sv-line);
+}
+
+.scale-viewer__tick span {
+  position: absolute;
+  right: calc(100% + 8px);
+  color: var(--lightGreyCustom);
+  font-family: "ArquitectaMedium";
+  font-size: 0.72rem;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.scale-viewer__pieces {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(28px, 6vw, 64px);
+}
+
+.scale-viewer__piece {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: calc(var(--sv-h, 0.5) * 100%);
+  transition: height 0.45s var(--sv-ease);
+}
+
+.scale-viewer__piece svg {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+/* Silueta: el SVG hace de máscara y el color es --sv-silhouette */
+.scale-viewer__silhouette {
+  display: block;
+  height: 100%;
+  aspect-ratio: var(--sv-aspect, 0.4);
+  background-color: var(--sv-silhouette);
+  -webkit-mask: var(--sv-src) center bottom / contain no-repeat;
+  mask: var(--sv-src) center bottom / contain no-repeat;
+}
+
+.scale-viewer__can { aspect-ratio: 40 / 73; }
+.scale-viewer__coin { aspect-ratio: 1; }
+.scale-viewer__can-body { fill: var(--yellowCustom); }
+.scale-viewer__can-metal { fill: #c9ced2; }
+.scale-viewer__can-petals { fill: var(--sv-accent); }
+.scale-viewer__can-center { fill: #6b3f1d; }
+
+.scale-viewer__ref-label {
+  position: absolute;
+  top: calc(100% + 8px);
+  color: var(--lightGreyCustom);
+  font-family: "ArquitectaMedium";
+  font-size: 0.75rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ================= SELECTOR ================= */
+.scale-viewer__control {
+  margin-top: 20px;
+}
+
+.scale-viewer__control-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--lightGreyCustom);
+  font-family: "ArquitectaBold";
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Pista fina con el tramo recorrido en naranja (--fill lo pone el JS) */
+.scale-viewer__range {
+  --thumb: 24px;
+  width: 100%;
+  height: var(--thumb);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.scale-viewer__range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--sv-accent) var(--fill, 0%), var(--sv-line) var(--fill, 0%));
+}
+
+.scale-viewer__range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--sv-accent) var(--fill, 0%), var(--sv-line) var(--fill, 0%));
+}
+
+.scale-viewer__range::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((6px - var(--thumb)) / 2);
+  border: 3px solid var(--sv-accent);
+  border-radius: 50%;
+  background-color: var(--sv-card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.scale-viewer__range::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  box-sizing: border-box;
+  border: 3px solid var(--sv-accent);
+  border-radius: 50%;
+  background-color: var(--sv-card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.scale-viewer__range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.scale-viewer__range:focus-visible {
+  outline: 2px solid var(--blueCustom);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+/* Etiquetas colocadas justo debajo de cada parada */
+.scale-viewer__steps {
+  position: relative;
+  height: 28px;
+  margin: 6px 12px 0;
+}
+
+.scale-viewer__step {
+  position: absolute;
+  top: 0;
+  left: var(--pos);
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--lightGreyCustom);
+  font-family: "ArquitectaMedium";
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: color 0.2s ease;
+}
+
+.scale-viewer__step.is-active {
+  color: var(--sv-accent);
+  font-family: "ArquitectaBold";
+}
+
+/* ================= TABLA COMPLETA ================= */
+.scale-viewer__details {
+  margin-top: 20px;
+}
+
+.scale-viewer__details[hidden] {
+  display: none;
+}
+
+.scale-viewer__details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  color: var(--blueCustom);
+  font-family: "ArquitectaMedium";
+  font-size: 0.95rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.scale-viewer__details summary::-webkit-details-marker {
+  display: none;
+}
+
+.scale-viewer__details summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.scale-viewer__details[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.scale-viewer__tables {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--sv-line);
+  border-radius: 16px;
+  background-color: var(--sv-card);
+}
+
+.scale-viewer__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Arquitecta";
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.scale-viewer__table[hidden] {
+  display: none;
+}
+
+.scale-viewer__table thead th {
+  padding: 10px 12px;
+  color: var(--lightGreyCustom);
+  font-family: "ArquitectaBold";
+  font-size: 0.68rem;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scale-viewer__table tbody th,
+.scale-viewer__table tbody td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--sv-line);
+  vertical-align: top;
+}
+
+.scale-viewer__table th:first-child,
+.scale-viewer__table td:first-child {
+  padding-left: 18px;
+}
+
+.scale-viewer__table th:last-child,
+.scale-viewer__table td:last-child {
+  padding-right: 18px;
+}
+
+.scale-viewer__table tbody th {
+  color: var(--sv-accent);
+  font-family: "ArquitectaBold";
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.scale-viewer__table tbody td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.scale-viewer__table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.scale-viewer__table tbody tr:hover,
+.scale-viewer__table tbody tr.is-current {
+  background-color: color-mix(in srgb, var(--sv-accent) 10%, transparent);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 760px) {
+  .scale-viewer {
+    --sv-stage-h: 210px;
+  }
+
+  .scale-viewer__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scale-viewer__readout {
+    text-align: center;
+  }
+
+  /* Hueco arriba: la espada de la miniatura de 75 mm sobresale de la regla */
+  .scale-viewer__stage {
+    margin-top: 72px;
+    margin-left: 44px;
+  }
+
+  .scale-viewer__step {
+    font-size: 0.68rem;
+  }
+
+  /* Tabla en fichas, sin scroll lateral */
+  .scale-viewer__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .scale-viewer__table tbody tr {
+    display: grid;
+    gap: 4px;
+    padding: 14px 18px;
+    border-top: 1px solid var(--sv-line);
+  }
+
+  .scale-viewer__table tbody th,
+  .scale-viewer__table tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .scale-viewer__table tbody td:nth-child(2) {
+    white-space: normal;
+  }
+
+  .scale-viewer__table tbody td::before {
+    content: attr(data-label) ": ";
+    color: var(--lightGreyCustom);
+    font-family: "ArquitectaBold";
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scale-viewer__piece {
+    transition: none;
+  }
+}
 /* Source: style/footer.css */
 * {
     margin: 0;

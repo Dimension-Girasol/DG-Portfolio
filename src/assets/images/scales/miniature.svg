@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 160">
+  <!-- Miniatura de wargame: diseño propio de Dimensión Girasol (sin licencias de terceros).
+       Guerrero con casco de penacho, escudo, espada y capa sobre peana redonda.
+       El color lo pone el comparador (máscara y variable CSS sv-silhouette). -->
+  <g fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Capa al viento con el borde rasgado -->
+    <path stroke="none" d="M40 50 C30 62 22 86 14 108 C11 117 8 124 5 131 L13 127 L12 135 L20 128 L22 137 L28 128 L33 133 L35 122 C37 108 40 96 44 86 Z" />
+    <!-- Piernas: la izquierda atrás, la derecha adelantada y flexionada -->
+    <polyline fill="none" stroke-width="12" points="43,94 35,118 31,139" />
+    <polyline fill="none" stroke-width="12.5" points="57,94 69,113 66,139" />
+    <!-- Botas -->
+    <path stroke="none" d="M24 136 Q31 132 39 136 L40 146 L21 146 Q20 139 24 136 Z" />
+    <path stroke="none" d="M59 135 Q67 131 73 135 Q79 140 80 146 L59 146 Z" />
+    <!-- Faldón de la armadura -->
+    <path stroke="none" d="M37 86 L63 86 L69 106 L56 102 L50 108 L44 102 L31 106 Z" />
+    <!-- Torso -->
+    <path stroke-width="5" d="M36 54 Q50 49 64 54 L62 88 Q50 92 38 88 Z" />
+    <!-- Hombreras -->
+    <ellipse stroke="none" cx="34" cy="57" rx="10" ry="8" />
+    <ellipse stroke="none" cx="66" cy="57" rx="10" ry="8" />
+    <!-- Cabeza: casco con cresta -->
+    <circle stroke="none" cx="50" cy="40" r="9.5" />
+    <path stroke="none" d="M41 41 L59 41 L58 50 Q50 54 42 50 Z" />
+    <path stroke="none" d="M47 32 C43 23 33 18 21 21 C26 23 28 26 28 29 C32 27 36 28 39 31 C34 31 30 34 28 39 C33 36 38 36 42 38 C38 39 35 42 34 46 C39 42 43 41 45 41 Z" />
+    <!-- Brazo del escudo y escudo redondo -->
+    <polyline fill="none" stroke-width="8" points="33,60 27,74 30,84" />
+    <circle stroke="none" cx="27" cy="82" r="15" />
+    <!-- Brazo de la espada, levantado -->
+    <polyline fill="none" stroke-width="8" points="67,59 79,50 83,38" />
+    <circle stroke="none" cx="83" cy="37" r="5" />
+    <!-- Espada: guarda y hoja -->
+    <line stroke-width="3.6" x1="74.5" y1="34" x2="92.5" y2="39" />
+    <path stroke="none" d="M79.5 35 L87.5 37.5 L97.5 7 L96.5 1 L91.5 4 Z" />
+    <line stroke-width="3.4" x1="83" y1="38" x2="80" y2="45" />
+    <circle stroke="none" cx="79.5" cy="46" r="2.8" />
+    <!-- Peana redonda (canto visto de lado) -->
+    <ellipse stroke="none" cx="50" cy="147" rx="40" ry="5" />
+    <rect stroke="none" x="10" y="147" width="80" height="9" />
+    <ellipse stroke="none" cx="50" cy="156" rx="40" ry="3.6" />
+    <!-- Detalles de la peana: matojos y una piedra -->
+    <path stroke="none" d="M15 145 L16 136 L18 144 L20 134 L21 144 L24 138 L24 146 Z" />
+    <path stroke="none" d="M78 145 L79 137 L81 144 L83 133 L84 144 L87 139 L86 146 Z" />
+    <path stroke="none" d="M44 146 Q45 139 51 139 Q56 140 56 146 Z" />
+  </g>
+</svg>
