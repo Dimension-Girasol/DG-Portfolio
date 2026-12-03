@@ -90,6 +90,9 @@ if (document.body.dataset.page === 'faq') {
   loadScript("js/components/faq.js");
 }
 
+/**** NAVIDAD: luces, adornos y nieve (solo del 1 de diciembre al 6 de enero) ****/
+loadScript("js/components/events/christmas.js");
+
 /**** Footer ****/
 componentLoads.push(loadComponent("footer", "components/footer.html", () => {
   if (window.dgSyncThemeAssets) window.dgSyncThemeAssets();
