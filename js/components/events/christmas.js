@@ -1,4 +1,4 @@
-// Navidad: guirnalda de luces bajo el menú, gorros en los avatares,
+// Navidad: guirnalda de luces bajo el menú, favicon e icono del filtro "Todos" navideños,
 // Papá Noel con el trineo bajo el logo del footer (al pulsarlo, a Rudolf se le
 // enciende la nariz roja) (style/events/christmas/christmas.css) y nieve.
 //  · Solo del 1 de diciembre al 6 de enero: después la web vuelve a ser la de siempre
@@ -138,10 +138,20 @@
     brand.append(logo, buildSleigh());
   });
 
-  /* ================= ICONO NAVIDEÑO DEL FILTRO "TODOS" ================= */
+  /* ================= ICONO NAVIDEÑO: FILTRO "TODOS" Y FAVICON ================= */
+  const XMAS_ICON = "/src/assets/images/events/christmas/icon-christmas.svg";
+
   // En temporada, la mascota del filtro "Ver todos" se pone el gorro y la bufanda
   whenElement('.projects__filter[data-filter="all"] .projects__icon', (icon) => {
-    icon.src = "/src/assets/images/events/christmas/icon-christmas.png";
+    icon.src = XMAS_ICON;
+  });
+
+  // Y también la de la pestaña del navegador. Fuera de temporada no se ejecuta
+  // nada de esto, así que vuelve sola al favicon de siempre
+  document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach((link) => {
+    link.removeAttribute("sizes");
+    link.type = "image/svg+xml";
+    link.href = XMAS_ICON;
   });
 
   /* ================= NIEVE ================= */
