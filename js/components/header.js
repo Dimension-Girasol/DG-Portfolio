@@ -23,7 +23,8 @@ function initHeader() {
       // ignore
     }
 
-    return "light";
+    // Sin elección guardada: el que ya puso js/config/theme-init.js (oscuro en Navidad)
+    return getTheme();
   };
 
   const syncThemedImages = (theme) => {
