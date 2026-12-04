@@ -237,7 +237,7 @@
   };
 
   // Si hay pantalla de carga, la nieve espera a que se vaya
-  if (document.querySelector("[data-page-loader]")) {
+  if (root.classList.contains("dg-loading")) {
     document.addEventListener("dg:page-ready", startSnow, { once: true });
   } else {
     startSnow();
