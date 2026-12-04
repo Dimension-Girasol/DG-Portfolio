@@ -45,6 +45,16 @@ function loadScripts(srcs, callback) {
     .catch((error) => console.error("No se pudo cargar un script", error));
 }
 
+/**** PANTALLA DE CARGA (solo en index.html) ****/
+// Se pide la primera para que aparezca cuanto antes. Si los datos ya están guardados
+// de esta sesión (dg-skip-loader, ver js/config/loader-init.js) ni siquiera se descarga.
+// Mientras llega, #page-loader-root tapa la web con el mismo fondo (page-loader.css).
+if (document.getElementById("page-loader-root") && !document.documentElement.classList.contains("dg-skip-loader")) {
+  loadComponent("page-loader-root", "components/page-loader/page-loader.html", () => {
+    loadScript("js/components/page-loader.js");
+  }).catch(() => document.documentElement.classList.remove("dg-loading"));
+}
+
 // Register JSs functionality from html
 componentLoads.push(loadComponent("header", "components/header.html", () => {
   loadScript("js/components/header.js");

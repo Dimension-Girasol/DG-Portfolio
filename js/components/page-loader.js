@@ -1,4 +1,5 @@
-// Pantalla de carga (markup en index.html, estilos en style/page-loader/page-loader.css).
+// Pantalla de carga (markup en components/page-loader/page-loader.html, se inyecta desde
+// js/components/loadComponents.js en #page-loader-root de index.html; estilos en style/page-loader/page-loader.css).
 //
 // La animación del logo dura lo mismo que la carga real de la web:
 //   · DIBUJAR: los contornos avanzan según lo que ya ha llegado (componentes, fuentes,
