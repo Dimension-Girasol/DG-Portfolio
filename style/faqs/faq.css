@@ -33,6 +33,43 @@
   text-decoration: underline;
 }
 
+/* Mascota de las FAQ, justo debajo del texto */
+.faq-header__icon {
+  display: block;
+  width: clamp(160px, 18vw, 260px);
+  height: auto;
+  margin: 28px auto 0;
+}
+
+/* Escritorio: el texto y la mascota a la izquierda, las preguntas a la derecha */
+@media (min-width: 901px) {
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.4fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+    max-width: 1200px;
+  }
+
+  .faq-layout .faq-header {
+    text-align: left;
+    margin-bottom: 0;
+  }
+
+  .faq-layout .faq-subtitle {
+    margin-left: 0;
+  }
+
+  .faq-layout .faq-header__icon {
+    margin-left: 0;
+  }
+
+  .faq-layout .faq-list {
+    max-width: none;
+    width: 100%;
+  }
+}
+
 .faq-list {
   max-width: 800px;
   margin: 0 auto;
