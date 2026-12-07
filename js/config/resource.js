@@ -85,9 +85,8 @@
 
       "notFound.tag": "Error 404",
       "notFound.title": "Esta página se ha perdido por el taller",
-      "notFound.text": "Puede que el enlace esté mal escrito o que la página ya no exista. Te llevamos de vuelta a lo bueno.",
+      "notFound.text": "Puede que el enlace esté mal escrito o que la página ya no exista.",
       "notFound.home": "Volver al inicio",
-      "notFound.projects": "Ver proyectos",
 
       "faq.tag": "Ayuda",
       "faq.title": "Preguntas Frecuentes",
@@ -260,9 +259,8 @@
 
       "notFound.tag": "Error 404",
       "notFound.title": "This page got lost in the workshop",
-      "notFound.text": "The link may be mistyped or the page may no longer exist. Let us take you back to the good stuff.",
+      "notFound.text": "The link may be mistyped or the page may no longer exist.",
       "notFound.home": "Back to home",
-      "notFound.projects": "See projects",
 
       "faq.tag": "Help",
       "faq.title": "FAQs",
