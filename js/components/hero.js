@@ -96,8 +96,11 @@ async function loadHeroCardsFromApi() {
 
   try {
     const projectsDto = await window.DGProjectsService.getProjects();
-    const heroCards = window.DGProjectMapper.mapProjects(projectsDto)
-      .filter(project => !project.inProgress)
+    // En las cartas van los proyectos destacados (isFeatured en la API), del más
+    // reciente al más antiguo. Si no hubiera ninguno, los más recientes terminados
+    const finished = window.DGProjectMapper.mapProjects(projectsDto).filter(project => !project.inProgress);
+    const featured = finished.filter(project => project.isFeatured);
+    const heroCards = (featured.length ? featured : finished)
       .slice(0, HERO_CARD_CLASSES.length)
       .map(mapProjectToHeroCard);
 
