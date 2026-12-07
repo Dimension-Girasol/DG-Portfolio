@@ -6,6 +6,8 @@
 //  · Nada de esto bloquea clics (pointer-events: none)
 // Para probarlo fuera de temporada: ?xmas=on (o ?xmas=off para quitarlo; ?snow= también vale).
 (function () {
+  const XMAS_ENABLED = false;
+  if (!XMAS_ENABLED) return;
   if (window.DGChristmasStarted) return;
 
   const params = new URLSearchParams(window.location.search);
