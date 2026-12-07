@@ -175,14 +175,6 @@
   transition: color 0.3s ease, transform 0.4s ease-in-out;
 }
 
-.faq-toggle .fa-times {
-  display: none;
-}
-
-.faq-item.active .faq-toggle .fa-times {
-  display: none;
-}
-
 .faq-item.active .faq-toggle .fa-chevron-down {
   color: var(--white);
   display: block;
