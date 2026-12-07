@@ -1,0 +1,193 @@
+/* ================= ABOUT / TIMELINE ================= */
+.about__container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+.about__top-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 1 500px;
+}
+
+.about__image-container {
+  flex: 1 1 300px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+.about__image {
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.about__content h2 {
+  font-family: 'ArquitectaMedium';
+  color: var(--greyCustom);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.about__content p {
+  max-width: 50rem;
+  margin-top: 10px;
+  color: var(--greyCustom);
+  font-family: 'Arquitecta';
+  font-size: 1.3rem;
+}
+
+.about__timeline {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.about__timeline::before {
+  content: '';
+  position: absolute;
+  top: calc(2rem + 19px); /* Alineado al centro del año */
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: var(--yellowCustom);
+  z-index: 1;
+}
+
+.timeline__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.timeline__year {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  background: var(--yellowCustom);
+  color: var(--greyCustomBtn);
+  font-family: 'Bageo';
+  font-size: 1.2rem;
+  padding: 0 1.2rem;
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+}
+
+.timeline__content {
+  width: 100%;
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--overlayBorder);
+  position: relative;
+}
+
+html[data-theme="dark"] .timeline__content {
+  background: var(--greyOpacity6);
+}
+
+.timeline__content h3 {
+  font-family: 'Arquitecta';
+  color: var(--blueCustom);
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.timeline__content p {
+  font-family: 'Arquitecta';
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .about__timeline {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .about__timeline::before {
+    top: 2rem;
+    bottom: 2rem;
+    left: 20px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .timeline__item {
+    align-items: flex-start;
+    text-align: left;
+    padding-left: 70px;
+  }
+
+  .timeline__year {
+    position: absolute;
+    left: 20px;
+    top: 0;
+    transform: translateX(-50%);
+    margin-bottom: 0;
+    padding: 0 0.8rem;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  .about__image-container {
+    justify-content: center;
+  }
+
+  .timeline__content {
+    margin-top: 10px;
+  }
+
+  .about__image {
+    height: auto;
+    max-height: 350px;
+  }
+}
+
+@media (max-width: 900px) {
+  .about__container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__social {
+    grid-template-columns: 1fr;
+  }
+
+  .about__social-link {
+    min-height: 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__social-link {
+    transition: none;
+  }
+}

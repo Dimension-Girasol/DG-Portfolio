@@ -1,0 +1,500 @@
+.section-space {
+  padding: clamp(40px, 5vw, 64px) 0;
+}
+
+.projects {
+  position: relative;
+  isolation: isolate;
+  --projects-author-icon-ty: 14px;
+  --projects-author-icon-scale: 1.08;
+  --projects-author-icon-scale-active: 1.14;
+}
+
+.projects__container {
+  display: grid;
+  gap: 24px;
+}
+
+.projects__content h2 {
+  color: var(--greyCustom);
+  font-family: "ArquitectaMedium";
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.projects__content p,
+.projects__mode-panel > p {
+  font-family: "Arquitecta";
+  margin-top: 10px;
+  color: var(--greyCustom);
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.projects__sorter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+  margin-bottom: 24px;
+  font-family: "ArquitectaBold";
+  color: var(--greyCustom);
+  font-size: 1.1rem;
+}
+
+.projects__sorter-select {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--strokeBubble);
+  background-color: var(--white);
+  color: var(--greyCustom);
+  font-family: "Arquitecta";
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ===== Toolbar: ordenar + filtro por año + nº de resultados ===== */
+.projects__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-top: 4px;
+  margin-bottom: 24px;
+}
+
+.projects__toolbar .projects__sorter {
+  margin: 0;
+}
+
+.projects__year-filter[hidden] {
+  display: none;
+}
+
+.projects__sorter-select:focus {
+  outline: none;
+}
+
+.projects__results {
+  margin: 0;
+  font-family: "Arquitecta";
+  color: var(--greyCustom);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+.projects__results:empty {
+  display: none;
+}
+
+.projects__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10%;
+  margin: 6px 0 8px;
+}
+
+.projects__filter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(84px, 20vw, 160px);
+  height: clamp(84px, 20vw, 160px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.62;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition: transform 0.2s ease-out, opacity 0.16s linear;
+}
+
+.projects__filter:hover {
+  transform: scale(1.06) translateY(-4px);
+  opacity: 1;
+}
+
+.projects__filter.is-active {
+  opacity: 1;
+  transform: translateY(-2px) scale(1.08);
+  width: clamp(100px, 60vw, 200px);
+  height: clamp(100px, 60vw, 200px);
+}
+
+.projects__icon-wrap {
+  position: relative;
+  width: 88%;
+  height: 88%;
+  display: inline-block;
+}
+
+.projects__icon-wrap-yuna {
+  width: 92%;
+  height: 92%;
+}
+
+.projects__icon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center;
+  transition: opacity 0.3s ease;
+  will-change: transform, opacity;
+}
+
+/* Efecto avatar solo para Jorge y Esther */
+.projects__filter-author:not([data-filter="all"]) .projects__icon-wrap {
+  border-radius: 50%;
+  overflow: hidden;
+  transform: scale(0.9);
+  will-change: transform;
+  transition: transform 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.projects__filter-author:not([data-filter="all"]):hover .projects__icon-wrap,
+.projects__filter-author:not([data-filter="all"]).is-active .projects__icon-wrap {
+  transform: scale(1);
+}
+
+.projects__filter-author:not([data-filter="all"]) .projects__icon {
+  inset: auto 0 0 0;
+  transform: translateY(var(--projects-author-icon-ty))
+    scale(var(--projects-author-icon-scale));
+  transform-origin: 50% bottom;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease;
+}
+
+.projects__filter-author:not([data-filter="all"]):hover .projects__icon,
+.projects__filter-author:not([data-filter="all"]).is-active .projects__icon {
+  transform: translateY(0) scale(var(--projects-author-icon-scale-active));
+}
+
+
+.projects__filter-author:hover .projects__icon-hover,
+.projects__filter-author.is-active .projects__icon-hover {
+  opacity: 1;
+}
+
+.projects__icon-hover,
+.projects__filter-author:hover .projects__icon-default,
+.projects__filter-author.is-active .projects__icon-default {
+  opacity: 0;
+}
+
+.projects__bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 90%;
+  transform: translateX(-50%) translateY(8px) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  border: 2px solid var(--strokeBubble);
+  border-radius: 24px;
+  background: var(--white);
+  color: var(--greyCustom);
+  font-family: "Arquitecta";
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  transition: opacity 0.12s linear, transform 0.12s ease-out;
+}
+
+.projects__bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 9px solid var(--white);
+}
+
+.projects__filter:hover .projects__bubble,
+.projects__filter:focus-visible .projects__bubble,
+.projects__filter.is-active .projects__bubble {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.gallery__info {
+  padding: 12px 0;
+}
+
+.gallery__title-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.gallery__info p {
+  font-family: "Arquitecta";
+  font-size: 1.1rem;
+  color: var(--greyCustom);
+  margin: 0;
+}
+
+.projects.is-loading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+  transition: opacity 0.18s ease;
+}
+
+.projects.is-loading .projects__grid,
+.projects.is-loading .galleries {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.projects__loading,
+.projects__empty,
+.projects__error {
+  min-height: 1.25rem;
+  color: var(--greyCustom);
+  font-family: "ArquitectaBold";
+  text-align: center;
+}
+
+.projects__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 80px;
+}
+
+.projects__loading:empty {
+  display: none;
+}
+
+.projects__loading::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--strokeBubble);
+  border-top-color: var(--orangeCustom);
+  border-radius: 50%;
+  animation: dg-spin 0.8s linear infinite;
+}
+
+@keyframes dg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.projects__error {
+  color: var(--orangeCustom);
+}
+
+/* ================= SKELETON LOADER PARA IMÁGENES ================= */
+.gallery__images-cover,
+.gallery__thumb {
+  position: relative;
+  background-color: var(--greyOpacity6);
+  overflow: hidden;
+}
+
+.gallery__images-cover::before,
+.gallery__thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transform: translateX(-100%);
+  z-index: 1;
+  opacity: 0;
+}
+
+.gallery__images-cover.is-img-loading::before,
+.gallery__thumb.is-img-loading::before {
+  opacity: 1;
+  animation: skeleton-shimmer 1.5s infinite;
+}
+
+html[data-theme="dark"] .gallery__images-cover::before,
+html[data-theme="dark"] .gallery__thumb::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+}
+
+.gallery__images-cover img,
+.gallery__thumb img {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ================= SPINNER DE CARGA PARA IMÁGENES DE LAS CARDS ================= */
+.gallery__img-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 3px solid var(--overlaySoft);
+  border-top-color: var(--orangeCustom);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.gallery__thumb .gallery__img-spinner {
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-width: 2px;
+}
+
+.gallery__images-cover.is-img-loading .gallery__img-spinner,
+.gallery__thumb.is-img-loading .gallery__img-spinner {
+  opacity: 1;
+  animation: dg-spin 0.8s linear infinite;
+}
+
+
+.projects__gallery-wrapper {
+  width: 100%;
+}
+
+.projects__gallery-content {
+  min-width: 0; /* Previene que la cuadrícula se desborde */
+}
+
+.projects__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.projects__pagination-btn {
+  display: inline-flex;
+  flex-shrink: 0; /* Evita que el texto de los botones se comprima de manera extraña */
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--strokeBubble);
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background-color: var(--white);
+  color: var(--greyCustom);
+  font-family: "ArquitectaBold";
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.projects__pagination-btn:hover:not(:disabled) {
+  background-color: var(--orangeCustom);
+  border-color: var(--orangeCustom);
+  color: var(--white);
+}
+
+.projects__pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.projects__pagination-info {
+  font-family: 'ArquitectaBold';
+  color: var(--greyCustom);
+  font-size: 1.1rem;
+  min-width: 60px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .project-card {
+    grid-column: span 12;
+  }
+  .projects__pagination {
+    justify-content: center;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 620px) {
+  .projects__toolbar {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .projects__filters {
+    gap: 18px;
+  }
+
+  .projects__filter {
+    width: clamp(74px, 22vw, 120px);
+    height: clamp(74px, 22vw, 120px);
+  }
+
+  .projects__filter.is-active {
+    width: clamp(88px, 26vw, 140px);
+    height: clamp(88px, 26vw, 140px);
+  }
+
+  .projects {
+    --projects-author-icon-ty: 10px;
+    --projects-author-icon-scale: 1.05;
+    --projects-author-icon-scale-active: 1.1;
+  }
+
+  .projects__bubble {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects__filter,
+  .projects__icon,
+  .projects__bubble,
+  .projects__grid,
+  .project-card {
+    transition: none;
+  }
+
+  .gallery__images-cover.is-img-loading::before,
+  .gallery__thumb.is-img-loading::before,
+  .gallery__images-cover.is-img-loading .gallery__img-spinner,
+  .gallery__thumb.is-img-loading .gallery__img-spinner {
+    animation: none;
+  }
+}
