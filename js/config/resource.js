@@ -160,7 +160,7 @@
       "laser.item4": "Grabado plato en madera",
 
       "merch.tag": "Nuestro Merchandising",
-      "merch.title": "Detallitos que regalamos",
+      "merch.title": "Detallitos que hacemos",
       "merch.text": "Llaveros de girasol con NFC, pines de madera con nuestro logo grabado y cortado a láser, y pegatinas. Los repartimos en ferias, colaboraciones y como regalo para quien nos conoce.",
       "merch.cta": "Síguenos para conseguir el tuyo",
       "merch.item1": "Llaveros",
@@ -336,7 +336,7 @@
       "laser.item6": "Personalized gift",
 
       "merch.tag": "Our Merchandising",
-      "merch.title": "Little things we give away",
+      "merch.title": "Little things we doing",
       "merch.text": "NFC sunflower keychains, a wooden pin with our logo laser-engraved and cut, and stickers. Not for sale — we hand them out at fairs, collaborations and as gifts for the people who get to know us.",
       "merch.cta": "Follow us to get yours",
       "merch.item1": "NFC sunflower keychain",
