@@ -935,7 +935,15 @@
     const section = document.querySelector("#projects");
     const galleriesWrap = section?.querySelector("#card-gallery-projects");
     const gallery = galleriesWrap?.querySelector("[data-projects-gallery]") || galleriesWrap;
-    if (!section || !gallery || !window.DGProjectsService || !window.DGProjectMapper) return;
+    // Avisa a la pantalla de carga (page-loader.js) de que la sección ya está pintada
+    const markReady = () => {
+      (window.DGSectionsReady = window.DGSectionsReady || new Set()).add("projects");
+      document.dispatchEvent(new CustomEvent("dg:section-ready", { detail: { section: "projects" } }));
+    };
+    if (!section || !gallery || !window.DGProjectsService || !window.DGProjectMapper) {
+      markReady();
+      return;
+    }
 
     try {
       setProjectsLoading(section, true, t("projects.loading"));
@@ -953,6 +961,8 @@
       setProjectsLoading(section, false);
       initProjectsFilter();
       initProjectsModal();
+    } finally {
+      markReady();
     }
   }
 
