@@ -10,7 +10,7 @@
     // En Navidad (1 de diciembre – 6 de enero, mismas fechas que
     // js/components/events/christmas.js) el modo por defecto es el oscuro.
     // Si la persona ya ha elegido un modo con el botón, se respeta.
-    const XMAS_ENABLED = false;
+    const XMAS_ENABLED = true;
     const params = new URLSearchParams(window.location.search);
     const forced = params.get("xmas") || params.get("snow");
     const today = new Date();
