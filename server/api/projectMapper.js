@@ -77,6 +77,7 @@
       endDate: project.endDate || null,
       createdAt: getProjectCreatedAt(project),
       inProgress: Boolean(project.inProgress),
+      isFeatured: Boolean(project.isFeatured),
       type: project.type || "",
       material: asArray(project.material),
       size: project.size || "",

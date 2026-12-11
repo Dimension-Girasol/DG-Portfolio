@@ -218,6 +218,130 @@ a {
   letter-spacing: 2px;
   text-transform: uppercase;
 }
+/* Source: style/page-loader/page-loader.css */
+/* =====================================================================
+   PANTALLA DE CARGA (components/page-loader/page-loader.html + js/components/page-loader.js)
+   Fondo de la web (claro u oscuro según el modo elegido) con el logo que se
+   dibuja (contornos) al ritmo de la carga real y, cuando todo está pintado,
+   se rellena con sus colores; después el fondo se desvanece dejando ver la web.
+   ===================================================================== */
+
+/* Colores según el modo claro/oscuro elegido (html[data-theme]), igual que el
+   fondo de la web y las dos versiones del logo del menú */
+.page-loader {
+  --loader-bg: var(--backgroundCustom, #f7f2ed);
+  --loader-stroke: #393938;
+  --loader-ink: #000000;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background-color: var(--loader-bg);
+  /* Red de seguridad: si el JS no llegara a arrancar, la pantalla se quita sola.
+     El script la desactiva en cuanto toma el control. */
+  animation: pageLoaderFailsafe 0.6s ease 20s forwards;
+}
+
+html[data-theme="dark"] .page-loader {
+  --loader-stroke: #f5edde;
+  --loader-ink: #ffffff;
+}
+
+/* Datos ya guardados de esta sesión: no hace falta pantalla de carga */
+html.dg-skip-loader .page-loader {
+  display: none;
+}
+
+/* Mientras se descarga components/page-loader/page-loader.html, su contenedor ya tapa
+   la web con el mismo fondo, para que no se vea nada a medio cargar antes de que
+   aparezca el logo. En cuanto llega el marcado deja de estar vacío y manda .page-loader */
+html.dg-loading #page-loader-root:empty {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background-color: var(--backgroundCustom, #f7f2ed);
+  animation: pageLoaderFailsafe 0.6s ease 20s forwards;
+}
+
+/* Mientras carga no se puede hacer scroll en la web de detrás */
+html.dg-loading,
+html.dg-loading body {
+  overflow: hidden;
+}
+
+.page-loader__content {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0 24px;
+}
+
+/* Logo: clamp(280px, 58vw, 620px), como mucho 84vw; 84vw hasta 500px de ancho */
+.page-loader__logo {
+  display: block;
+  width: min(clamp(280px, 58vw, 620px), 84vw);
+  height: auto;
+  overflow: visible;
+}
+
+/* Trazos de dibujo: grosor proporcional al de la especificación (≈0,1 % del ancho) */
+.page-loader__outline path {
+  fill: none;
+  stroke: var(--loader-stroke);
+  stroke-width: 3.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.page-loader__filled {
+  opacity: 0;
+}
+
+/* DIMENSIÓN: negro en modo claro, blanco en oscuro */
+.page-loader__ink {
+  fill: var(--loader-ink);
+}
+
+/* Texto para lectores de pantalla */
+.page-loader__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ================= SALIDA: el logo vuela al menú ================= */
+/* El fondo se desvanece dejando ver la web mientras el logo (animado desde
+   page-loader.js) viaja hasta el logo del menú */
+.page-loader.is-flying {
+  background-color: transparent;
+  pointer-events: none;
+  transition: background-color 0.75s ease;
+}
+
+/* Sin movimiento (o sin logo en el menú): el fondo se desvanece sin más */
+.page-loader.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes pageLoaderFailsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .page-loader__logo {
+    width: 84vw;
+  }
+}
 /* Source: style/header.css */
 /* ================= HEADER INFO ================= */
 /* Actualmente no se utiliza. Banner informativo */

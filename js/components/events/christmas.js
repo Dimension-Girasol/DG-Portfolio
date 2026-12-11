@@ -6,6 +6,8 @@
 //  · Nada de esto bloquea clics (pointer-events: none)
 // Para probarlo fuera de temporada: ?xmas=on (o ?xmas=off para quitarlo; ?snow= también vale).
 (function () {
+  const XMAS_ENABLED = false;
+  if (!XMAS_ENABLED) return;
   if (window.DGChristmasStarted) return;
 
   const params = new URLSearchParams(window.location.search);
@@ -237,7 +239,7 @@
   };
 
   // Si hay pantalla de carga, la nieve espera a que se vaya
-  if (document.querySelector("[data-page-loader]")) {
+  if (root.classList.contains("dg-loading")) {
     document.addEventListener("dg:page-ready", startSnow, { once: true });
   } else {
     startSnow();

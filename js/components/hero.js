@@ -88,16 +88,28 @@ function openProjectDetail(projectId) {
   window.DGPendingProjectModalId = projectId;
 }
 
+// Avisa a la pantalla de carga (page-loader.js) de que una sección ya está pintada
+function markSectionReady(name) {
+  (window.DGSectionsReady = window.DGSectionsReady || new Set()).add(name);
+  document.dispatchEvent(new CustomEvent("dg:section-ready", { detail: { section: name } }));
+}
+
 async function loadHeroCardsFromApi() {
   const gallery = document.querySelector('.hero__gallery');
-  if (!gallery || !window.DGProjectsService || !window.DGProjectMapper) return;
+  if (!gallery || !window.DGProjectsService || !window.DGProjectMapper) {
+    markSectionReady("hero");
+    return;
+  }
 
   gallery.setAttribute("aria-busy", "true");
 
   try {
     const projectsDto = await window.DGProjectsService.getProjects();
-    const heroCards = window.DGProjectMapper.mapProjects(projectsDto)
-      .filter(project => !project.inProgress)
+    // En las cartas van los proyectos destacados (isFeatured en la API), del más
+    // reciente al más antiguo. Si no hubiera ninguno, los más recientes terminados
+    const finished = window.DGProjectMapper.mapProjects(projectsDto).filter(project => !project.inProgress);
+    const featured = finished.filter(project => project.isFeatured);
+    const heroCards = (featured.length ? featured : finished)
       .slice(0, HERO_CARD_CLASSES.length)
       .map(mapProjectToHeroCard);
 
@@ -108,6 +120,7 @@ async function loadHeroCardsFromApi() {
     console.error("No se pudieron cargar las cartas del hero", error);
   } finally {
     gallery.removeAttribute("aria-busy");
+    markSectionReady("hero");
   }
 }
 

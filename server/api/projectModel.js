@@ -25,6 +25,7 @@
    * @property {string|null} endDate
    * @property {string|null} createdAt
    * @property {boolean} inProgress
+   * @property {boolean} isFeatured
    * @property {string} type
    * @property {string[]} material
    * @property {string} size
